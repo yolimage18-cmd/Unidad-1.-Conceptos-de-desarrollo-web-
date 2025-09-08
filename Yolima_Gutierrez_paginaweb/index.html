@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <title>Vivero VerdeVida </title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="inicio">
+    <h1>Vivero <span>VerdeVida</span></h1>
+    <p class="tagline">Plantas que alegran tu hogar</p>
+    <nav aria-label="Navegación principal" id="main-nav">
+      <a class="btn" href="#inicio">Inicio</a>
+      <a class="btn" href="#catalogo">Catálogo</a>
+      <a class="btn" href="#cuidados">Cuidados</a>
+      <a class="btn" href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro" id="sobre">
+      <h2>Sobre nuestro vivero</h2>
+      <p>Somos un vivero local apasionado por las plantas de interior y exterior. Queremos que tengas un espacio sano y verde, sin complicarte.</p>
+      <p>Además de ayudarte a elegir, te guiamos en el cuidado y seguimiento para que tus plantas crezcan fuertes.</p>
+      <ul>
+        <li>Asesoría de riego y luz según tu espacio.</li>
+        <li>Sustratos con buen drenaje y macetas adecuadas.</li>
+        <li>Variedad: suculentas, helechos, monstera, cactus, aloe y lavanda.</li>
+      </ul>
+    </section>
+
+    <section id="catalogo" class="galeria">
+      <h2>Galería de plantas</h2>
+      <div class="grid">
+        <figure>
+          <img src="assets/suculenta.jpg" alt="Varias suculentas en macetas" />
+          <figcaption>Suculentas</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/helecho.jpg" alt="Helecho verde en maceta" />
+          <figcaption>Helecho</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/monstera.webp" alt="Monstera adansonii en interior" />
+          <figcaption>Monstera</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/aloe.jpg" alt="Aloe vera junto a una ventana" />
+          <figcaption>Aloe vera</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/cactus.jpg" alt="Cactus en matera de barro" />
+          <figcaption>Cactus</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/lavanda.webp" alt="Lavanda en maceta" />
+          <figcaption>Lavanda</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="cuidados" class="cuidados">
+      <h2>Cuidados básicos</h2>
+      <p>Consejos simples para mantener tus plantas sanas:</p>
+      <ul><br>
+        <li>Riego moderado: evita encharcar.</li>
+        <li>Luz indirecta o filtrada para plantas de interior.</li>
+        <li>Buena ventilación y sustrato con drenaje.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer id="contacto" class="site-footer contacto">
+    <h2>Contáctanos</h2>
+    <p class="sub">¿Tienes dudas o quieres tu planta favorita?</p>
+    <div class="contact-grid">
+      <a class="chip" href="mailto:vivero@verdevida.com" aria-label="Enviar correo">
+        <span>vivero@verdevida.com</span>
+      </a>
+    </div>
+    <p class="copy">© 2025 VerdeVida</p>
+     <p class="copy">Yolima Gutierrez. Trabajo académico para la asignatura Lenguaje de Programación – Uniremington.
+      Fotografías: Google.</p>
+  </footer>
+
+  <script>
+    // Resalta el enlace activo
+    const nav = document.getElementById('main-nav');
+    const links = Array.from(nav.querySelectorAll('a'));
+    const ids = links.map(a => a.getAttribute('href').slice(1));
+    const sections = ids.map(id => document.getElementById(id)).filter(Boolean);
+
+    const setActive = (id) => {
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    };
+
+    const io = new IntersectionObserver((entries) => {
+      const vis = entries.filter(e => e.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (vis) setActive(vis.target.id);
+    }, { rootMargin: '-20% 0px -60% 0px', threshold: [0.2, 0.5, 0.75] });
+
+    sections.forEach(s => io.observe(s));
+    setActive('inicio');
+  </script>
+</body>
+</html>
